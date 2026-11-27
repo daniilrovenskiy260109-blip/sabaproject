@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>The Forecast Room, 2035 — Financial Analyst</title>
+<style>
+:root{--bg:#101713;--paper:#18231d;--paper2:#202d25;--ink:#f0f1e8;--muted:#aab5a9;--line:#3a493d;--lime:#d4f477;--orange:#f1b77c;--blue:#a9c8e8;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.shell{max-width:1180px;width:calc(100% - 48px);margin:auto}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#101713ed;backdrop-filter:blur(12px);z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}.brand{font-size:13px;letter-spacing:.16em;font-weight:bold}.brand em{font-style:normal;color:var(--lime)}
+nav{display:flex;gap:8px}nav button,.tabbtn{border:0;background:transparent;color:var(--muted);padding:10px 14px;font-size:13px;cursor:pointer;border-radius:3px}nav button.active,nav button:hover{background:var(--lime);color:#182016}
+main{padding-bottom:40px}.hero{padding:72px 0 55px;display:grid;grid-template-columns:1fr .85fr;gap:55px;align-items:end;border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--lime);font-weight:bold}.hero h1{font:clamp(48px,7vw,88px)/.98 var(--serif);letter-spacing:-.055em;margin:20px 0}.hero h1 i{color:var(--lime);font-weight:400}.intro{font:18px/1.55 var(--serif);color:#d0d6ca;max-width:610px}.hero-meta{border-left:1px solid var(--line);padding:5px 0 5px 24px;color:var(--muted);font-size:13px}.hero-meta strong{display:block;color:var(--ink);font-size:15px;font-weight:500;margin:5px 0 17px}.hero-meta .date{font:26px var(--serif);color:var(--lime)}
+.section{padding:55px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:28px}.section-head h2{font:clamp(32px,4vw,48px)/1.05 var(--serif);letter-spacing:-.04em;margin:8px 0}.section-head p{max-width:490px;color:var(--muted);font-size:13px;margin:0}
+.room-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:18px}.station-list{display:grid;gap:8px;align-content:start}.station{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:15px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:13px}.station:hover,.station.active{border-color:var(--lime);background:#d4f4770d}.station small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.station .n{font:22px var(--serif);color:var(--lime)}
+.detail{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,4vw,38px);min-height:380px;display:flex;flex-direction:column}.detail-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.category{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:bold;color:var(--lime)}.category.help{color:var(--blue)}.category.human{color:var(--orange)}.detail h3{font:clamp(29px,4vw,43px)/1.08 var(--serif);margin:20px 0}.detail .today{color:#cbd2c6;font-size:14px}.detail .future{border-top:1px solid var(--line);margin-top:24px;padding-top:21px;color:var(--muted);font-size:14px}.detail .future b{color:var(--lime);font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}.detail-controls{display:flex;justify-content:space-between;margin-top:auto;padding-top:28px}.control{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 14px;cursor:pointer}.control:hover{border-color:var(--lime);color:var(--lime)}
+.matrix-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 13px;cursor:pointer;font-size:12px}.filter.active{background:var(--lime);color:#172017;border-color:var(--lime)}.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.matrix-col{background:var(--paper);border:1px solid var(--line);padding:20px;transition:opacity .2s}.matrix-col.dim{opacity:.22}.matrix-col h3{font:25px var(--serif);margin:7px 0}.matrix-col>p{font-size:12px;color:var(--muted);min-height:55px}.matrix-item{border-top:1px solid var(--line);padding:14px 0}.matrix-item b{font-size:13px;display:block}.matrix-item span{font-size:12px;color:var(--muted)}
+.day-tabs{display:flex;gap:7px;margin-bottom:15px}.day-panel{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:.65fr 1.35fr;gap:30px}.day-time{font:36px var(--serif);color:var(--lime)}.day-label{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.day-panel h3{font:32px var(--serif);margin:5px 0 12px}.day-panel p{color:#c5cec3;font-size:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.split div{border:1px solid var(--line);padding:14px;font-size:12px;color:var(--muted)}.split b{display:block;color:var(--ink);margin-bottom:5px}
+.decision{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.decision blockquote{margin:0;font:clamp(27px,3.4vw,42px)/1.17 var(--serif)}.decision blockquote i{color:var(--lime);font-weight:400}.decision-copy{color:var(--muted);font-size:14px}.decision-box{background:var(--paper);border:1px solid var(--line);padding:24px;margin-top:20px}.decision-box button{margin-top:14px;background:var(--lime);color:#152016;border:0;padding:11px 16px;font-weight:bold;cursor:pointer}.signed{display:none;color:var(--lime);font-size:13px;margin-top:13px}.signed.show{display:block}
+footer{padding:28px 0 48px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:.04em}
+@media(max-width:760px){.shell{width:calc(100% - 30px)}.top{align-items:flex-start;padding:15px 0;flex-direction:column}.hero{grid-template-columns:1fr;gap:25px;padding:48px 0}.hero-meta{display:grid;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.room-layout,.day-panel,.decision{grid-template-columns:1fr}.station-list{grid-template-columns:1fr 1fr}.matrix{grid-template-columns:1fr}.matrix-col>p{min-height:0}.section-head{display:block}.section-head p{margin-top:10px}}
+@media(max-width:430px){nav{width:100%;justify-content:space-between}nav button{padding:8px 9px;font-size:12px}.station-list{grid-template-columns:1fr}.split{grid-template-columns:1fr}.hero h1{font-size:54px}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand">FIELD NOTES <em> / 2035</em></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-go="room">Room</button><button data-go="matrix">Matrix</button><button data-go="day">The day</button>
+  </nav>
+</div></header>
+<main class="shell">
+  <section class="hero">
+    <div><div class="kicker">Finance & FinTech · Career study</div>
+      <h1>The Forecast<br><i>Room, 2035.</i></h1>
+      <p class="intro">A financial analyst still walks into a meeting where a company has to make a choice. By 2035, the numbers are already on the screen. The decision is still human.</p>
+    </div>
+    <div class="hero-meta">
+      <div><span class="date">15 May 2035</span><strong>08:30 · Tashkent, Uzbekistan</strong></div>
+      <div><span>ROLE</span><strong>Financial Analyst</strong><span>PROJECT</span><strong>How AI changes my profession</strong></div>
+    </div>
+  </section>
+
+  <section class="section" id="room">
+    <div class="section-head"><div><div class="kicker">01 / The room</div><h2>Six tasks on the table.</h2></div><p>These are six things a financial analyst does today. In 2035, two finish automatically, two return as a draft, and two stay with the person.</p></div>
+    <div class="room-layout">
+      <div class="station-list" id="stationList"></div>
+      <article class="detail" aria-live="polite">
+        <div class="detail-top"><span class="category" id="taskCategory">AI Does It</span><span class="small" id="taskCount">01 / 06</span></div>
+        <h3 id="taskTitle">Collect financial data</h3>
+        <div class="today" id="taskToday"></div>
+        <div class="future"><b>In 2035</b><span id="taskFuture"></span></div>
+        <div class="detail-controls"><button class="control" id="prev">← Previous</button><button class="control" id="next">Next →</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="matrix">
+    <div class="section-head"><div><div class="kicker">02 / The matrix</div><h2>Who does what?</h2></div><p>Choose a category to focus on it. All six tasks are based on real parts of a financial analyst’s work.</p></div>
+    <div class="matrix-tools"><button class="filter active" data-filter="all">All six</button><button class="filter" data-filter="ai">AI Does It</button><button class="filter" data-filter="help">AI Helps</button><button class="filter" data-filter="human">Must Stay Human</button></div>
+    <div class="matrix">
+      <div class="matrix-col" data-col="ai"><div class="category">AI DOES IT</div><h3>The system finishes it.</h3><p>Routine work follows clear rules and approved data sources.</p>
+        <div class="matrix-item"><b>01 · Collect financial data</b><span>Connects approved data and checks missing entries.</span></div>
+        <div class="matrix-item"><b>02 · Prepare regular reports</b><span>Builds tables, charts, and a short daily summary.</span></div>
+      </div>
+      <div class="matrix-col" data-col="help"><div class="category help">AI HELPS</div><h3>A draft, then my call.</h3><p>AI finds patterns and options. I check the facts and choose what is useful.</p>
+        <div class="matrix-item"><b>03 · Forecast revenue and costs</b><span>Creates forecasts; I check assumptions and risks.</span></div>
+        <div class="matrix-item"><b>04 · Find unusual changes</b><span>Flags unusual results; I investigate the reason.</span></div>
+      </div>
+      <div class="matrix-col" data-col="human"><div class="category human">MUST STAY HUMAN</div><h3>The decision stays with me.</h3><p>People, context, ethics, and responsibility cannot be reduced to a chart.</p>
+        <div class="matrix-item"><b>05 · Explain results to managers</b><span>Turns the analysis into a clear conversation.</span></div>
+        <div class="matrix-item"><b>06 · Give the final recommendation</b><span>Balances company goals, risk, and real-life impact.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="day">
+    <div class="section-head"><div><div class="kicker">03 / One working day</div><h2>Tuesday, 15 May 2035.</h2></div><p>I work with a retail company in Tashkent. The team must decide whether it can afford to open a new store.</p></div>
+    <div class="day-tabs"><button class="filter active" data-period="morning">Morning</button><button class="filter" data-period="afternoon">Afternoon</button><button class="filter" data-period="evening">Evening</button></div>
+    <article class="day-panel" aria-live="polite">
+      <div><div class="day-label" id="dayLabel">Morning · 08:30</div><div class="day-time" id="dayTime">08:30</div></div>
+      <div><h3 id="dayTitle">Start with the numbers.</h3><p id="dayText"></p><div class="split"><div><b id="aiTitle">The AI assistant</b><span id="aiText"></span></div><div><b id="humanTitle">My part</b><span id="humanText"></span></div></div></div>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="kicker">04 / The final note</div>
+    <div class="decision">
+      <blockquote>AI can prepare the forecast. <i>It cannot take responsibility for the decision.</i></blockquote>
+      <div><p class="decision-copy">The AI assistant compares possible costs, predicts sales, and points out risks. I review the information, talk to the team, and explain my recommendation to the manager.</p>
+        <div class="decision-box"><div class="kicker">Decision record · 18:20</div><p style="margin:8px 0 0">My recommendation: wait one month, collect more customer data, and review the store budget again. This gives the company time to make a careful decision.</p><button id="signBtn">Confirm my recommendation</button><div class="signed" id="signed">✓ Recommendation confirmed by the Financial Analyst · 18:20</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="shell"><span>FUTUREJOB 2035 · FINANCIAL ANALYST</span><span>Finance & FinTech · A student’s vision of the future</span></footer>
+<script>
+const tasks=[
+{title:"Collect financial data",cat:"AI Does It",type:"ai",today:"Today. I collect information from company systems, check spreadsheets, and put sales, costs, and payments in one place.",future:"The AI system connects approved company sources overnight, checks for missing entries, and prepares one clean data file. I can start the day with the information ready."},
+{title:"Prepare regular reports",cat:"AI Does It",type:"ai",today:"Today. I prepare tables, charts, and a short report so managers can understand the company’s financial results.",future:"The assistant creates the daily report and updates the charts automatically. I read the summary and check anything that looks unusual."},
+{title:"Forecast revenue and costs",cat:"AI Helps",type:"help",today:"Today. I use past results, current costs, and business plans to estimate future income and expenses.",future:"AI compares different scenarios and makes a forecast. I check its assumptions, consider unexpected events, and decide which forecast is realistic."},
+{title:"Find unusual changes",cat:"AI Helps",type:"help",today:"Today. I compare financial results and look for unexpected changes, such as higher costs or lower sales.",future:"AI quickly highlights unusual numbers and suggests possible reasons. I check the original information and speak with the relevant team before accepting an explanation."},
+{title:"Explain results to managers",cat:"Must Stay Human",type:"human",today:"Today. I explain what the numbers mean, answer questions, and help managers understand the financial situation.",future:"AI can prepare a short briefing, but I lead the conversation. I listen to questions, explain difficult points simply, and understand what the team is worried about."},
+{title:"Give the final recommendation",cat:"Must Stay Human",type:"human",today:"Today. I compare possible decisions and recommend what the company should do with its money.",future:"AI gives me useful calculations, but I consider the people, the company’s goals, and the risks. I explain my recommendation and take responsibility for my professional work."}
+];
+let current=0;
+const list=document.getElementById('stationList');
+function renderTask(){
+ const t=tasks[current];list.innerHTML='';
+ tasks.forEach((x,i)=>{const b=document.createElement('button');b.className='station'+(i===current?' active':'');b.innerHTML='<span><b>'+String(i+1).padStart(2,'0')+' &nbsp;'+x.title+'</b><small>'+x.cat+'</small></span><span class="n">↗</span>';b.addEventListener('click',()=>{current=i;renderTask()});list.appendChild(b)});
+ const cat=document.getElementById('taskCategory');cat.textContent=t.cat;cat.className='category '+t.type;
+ document.getElementById('taskCount').textContent=String(current+1).padStart(2,'0')+' / 06';
+ document.getElementById('taskTitle').textContent=t.title;document.getElementById('taskToday').textContent=t.today;document.getElementById('taskFuture').textContent=t.future;
+}
+document.getElementById('prev').onclick=()=>{current=(current+5)%6;renderTask()};document.getElementById('next').onclick=()=>{current=(current+1)%6;renderTask()};renderTask();
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.matrix-col').forEach(col=>col.classList.toggle('dim',btn.dataset.filter!=='all'&&col.dataset.col!==btn.dataset.filter))}));
+const days={
+morning:{label:'Morning · 08:30',time:'08:30',title:'Start with the numbers.',text:'I arrive and open the financial dashboard. The company is thinking about opening a new store. Before the meeting, I check the latest sales, rent, and staff costs. I decide which questions our team needs to answer.',aiTitle:'The AI assistant',aiText:'Collected the latest data, prepared the report, and marked two costs that changed.',humanTitle:'My part',humanText:'Check the source information and decide what the team needs to understand.'},
+afternoon:{label:'Afternoon · 13:00',time:'13:00',title:'Test the forecast.',text:'The AI shows three possible budgets for the new store. One option looks cheap, but it does not include all delivery costs. I check the details, ask the operations team questions, and update the forecast.',aiTitle:'The AI assistant',aiText:'Compares scenarios, calculates possible costs, and highlights unusual numbers.',humanTitle:'My part',humanText:'Check assumptions, ask questions, and choose the most realistic scenario.'},
+evening:{label:'Evening · 17:30',time:'17:30',title:'Explain my recommendation.',text:'I meet the manager and explain why waiting one month is the safer choice. I answer questions and describe what information we still need. The final recommendation is mine, not the AI’s.',aiTitle:'The AI assistant',aiText:'Prepares a clear summary and keeps the calculations ready for review.',humanTitle:'My part',humanText:'Talk with the manager, explain the risks, and take responsibility for my advice.'}
+};
+function setDay(key){const d=days[key];Object.keys(d).forEach(k=>{const id={label:'dayLabel',time:'dayTime',title:'dayTitle',text:'dayText',aiTitle:'aiTitle',aiText:'aiText',humanTitle:'humanTitle',humanText:'humanText'}[k];document.getElementById(id).textContent=d[k]});document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b.dataset.period===key))}
+document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>setDay(b.dataset.period)));setDay('morning');
+document.querySelectorAll('nav [data-go]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})}));
+document.getElementById('signBtn').addEventListener('click',()=>{document.getElementById('signed').classList.add('show');document.getElementById('signBtn').textContent='Recommendation confirmed';document.getElementById('signBtn').disabled=true});
+</script>
+</body></html>
